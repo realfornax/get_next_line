@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 19:29:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/11/30 11:28:46 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/11/30 18:10:45 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static char	*read_line(int fd, char *save)
 	char	*tmp;
 	int		r;
 
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
 	while (!save || !ft_strchr(save, '\n'))
@@ -45,9 +45,7 @@ static char	*cut_line(char *save)
 
 	if (!save || !save[0])
 		return (NULL);
-	l = 0;
-	while (save[l] && save[l] != '\n')
-		l++;
+	l = ft_linelen(save);
 	alloc = malloc(l + 2);
 	if (!alloc)
 		return (NULL);
@@ -72,9 +70,7 @@ static char	*clean_save(char *save)
 	size_t	i;
 	size_t	j;
 
-	i = 0;
-	while (save[i] && save[i] != '\n')
-		i++;
+	i = ft_linelen(save);
 	if (!save[i])
 		return (free(save), NULL);
 	left = malloc(ft_strlen(save) - i + 1);
