@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 19:29:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/11/30 18:10:45 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/02 11:44:32 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,19 @@ static char	*read_line(int fd, char *save)
 {
 	char	*buffer;
 	char	*tmp;
-	int		r;
+	int		read_n;
 
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
 	while (!save || !ft_strchr(save, '\n'))
 	{
-		r = read(fd, buffer, BUFFER_SIZE);
-		if (r == 0)
+		read_n = read(fd, buffer, BUFFER_SIZE);
+		if (read_n == 0)
 			break ;
-		if (r == -1)
+		if (read_n == -1)
 			return (free(buffer), free(save), NULL);
-		buffer[r] = '\0';
+		buffer[read_n] = '\0';
 		tmp = save;
 		save = ft_strjoin(save, buffer);
 		free(tmp);
@@ -39,41 +39,43 @@ static char	*read_line(int fd, char *save)
 
 static char	*cut_line(char *save)
 {
-	char	*alloc;
+	char	*line;
 	size_t	i;
 	size_t	l;
 
 	if (!save || !save[0])
 		return (NULL);
 	l = ft_linelen(save);
-	alloc = malloc(l + 2);
-	if (!alloc)
+	line = malloc(l + 2);
+	if (!line)
 		return (NULL);
 	i = 0;
 	while (save[i] && save[i] != '\n')
 	{
-		alloc[i] = save[i];
+		line[i] = save[i];
 		i++;
 	}
 	if (save[i] == '\n')
 	{
-		alloc[i] = '\n';
+		line[i] = '\n';
 		i++;
 	}
-	alloc[i] = '\0';
-	return (alloc);
+	line[i] = '\0';
+	return (line);
 }
 
 static char	*clean_save(char *save)
 {
 	char	*left;
+	size_t	save_len;
 	size_t	i;
 	size_t	j;
 
 	i = ft_linelen(save);
 	if (!save[i])
 		return (free(save), NULL);
-	left = malloc(ft_strlen(save) - i + 1);
+	save_len = ft_strlen(save);
+	left = malloc(save_len - i + 1);
 	if (!left)
 		return (NULL);
 	i++;
@@ -92,7 +94,7 @@ char	*get_next_line(int fd)
 	static char	*save;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE < 0)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	save = read_line(fd, save);
 	if (!save)
