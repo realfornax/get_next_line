@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/17 19:29:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/02 11:44:32 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/05 09:18:23 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static char	*read_line(int fd, char *save)
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 		return (NULL);
-	while (!save || !ft_strchr(save, '\n'))
+	while (!ft_strchr(save, '\n'))
 	{
 		read_n = read(fd, buffer, BUFFER_SIZE);
 		if (read_n == 0)
