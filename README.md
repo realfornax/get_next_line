@@ -60,12 +60,3 @@ Instead of a single pointer, the static variable is structured as an array of po
 The size of this array corresponds to the maximum number of open file descriptors allowed by the system (typically 1024 or OPEN_MAX).
 
 The File Descriptor integer itself serves as the index for this array.
-
-## Example
-Call: get_next_line(fd_A) is called.
-
-Access: The function accesses index fd_A in the static array to retrieve the specific buffer for that file.
-
-Context Switch: If get_next_line(fd_B) is subsequently called, the function accesses index fd_B. The memory at index fd_A remains untouched and preserved.
-
-Result: The program can alternate reading lines between multiple files arbitrarily, maintaining independent cursors and buffers for each.
