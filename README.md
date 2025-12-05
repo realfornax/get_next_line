@@ -2,21 +2,21 @@
 
 get_next_line is a C utility designed to read content from a file descriptor line-by-line. Unlike standard read operations that retrieve fixed-size chunks of raw data, this function manages data buffering intelligently to return sequential lines of text, preserving the reading state across multiple function calls.
 
-# 1. File Descriptors (FD)
+## File Descriptors (FD)
 In Unix-like systems, a File Descriptor is an abstract indicator (an integer) used to access a file or other input/output resource, such as a pipe or network socket.
 
 The Mechanism: When a file is opened, the Operating System assigns it a unique integer (the FD) and creates an entry in the system's open file table.
 
 The Cursor (Offset): Crucially, the OS maintains a "cursor" or file offset for each open file. Every time a read operation occurs, this cursor automatically advances by the number of bytes read. This persistence allows sequential reading without manual tracking of positions by the application.
 
-# 2. Static Memory (State Persistence)
-A fundamental challenge in get_next_line is that standard local variables are destroyed when a function returns.
+## Static Memory
+A fundamental challenge is that standard local variables are destroyed when a function returns.
 
 The Problem: A read operation might retrieve more data than requested (e.g., fetching a full paragraph when only the first sentence was needed). This "excess" data must not be lost.
 
 The Solution: A static variable is used. This memory resides in the program's data segment rather than the stack, ensuring it persists throughout the program's execution. It acts as a buffer to store "leftover" data from previous reads until it is needed for the next line.
 
-# 3. Buffering Strategy
+## Buffering
 The efficiency of the function depends on the Buffer Size—the number of bytes read in a single system call.
 
 Optimization: The function is designed to be buffer-agnostic, working correctly whether reading 1 byte or 4096 bytes at a time. It accumulates these chunks until a newline character is detected.
@@ -60,7 +60,7 @@ The size of this array corresponds to the maximum number of open file descriptor
 
 The File Descriptor integer itself serves as the index for this array.
 
-## Operational Flow
+## Example
 Call: get_next_line(fd_A) is called.
 
 Access: The function accesses index fd_A in the static array to retrieve the specific buffer for that file.
