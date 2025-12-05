@@ -1,6 +1,7 @@
 <img width="1280" height="698" alt="Gemini_Generated_Image_n6ybonn6ybonn6yb-Photoroom" src="https://github.com/user-attachments/assets/282b9cdf-24e1-4c51-8787-bec5679d288b" />
 
-get_next_line is a C utility designed to read content from a file descriptor line-by-line. Unlike standard read operations that retrieve fixed-size chunks of raw data, this function manages data buffering intelligently to return sequential lines of text, preserving the reading state across multiple function calls.
+## get_next_line
+**get_next_line** is a C utility designed to read content from a file descriptor line-by-line. Unlike standard read operations that retrieve fixed-size chunks of raw data, this function manages data buffering intelligently to return sequential lines of text, preserving the reading state across multiple function calls.
 
 ## File Descriptors (FD)
 In Unix-like systems, a File Descriptor is an abstract indicator (an integer) used to access a file or other input/output resource, such as a pipe or network socket.
